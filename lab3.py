@@ -2,11 +2,12 @@ import tkinter as tk
 from PIL import Image, ImageTk, ImageFilter
 
 ALF = ''.join([chr(x) for x in range(ord('A'), ord('Z') + 1)]) + '0123456789'
-
+W = 800
+H = 600
 
 def set_bg_image(frame_main):
     original_image = Image.open("apps.32761.65757640785851674.d897cb82-e33d-42ad-b017-a579e32bb3e0.png")
-    original_image = original_image.resize((800, 600), Image.Resampling.LANCZOS)
+    original_image = original_image.resize((W, H), Image.Resampling.LANCZOS)
     blurred_image = original_image.filter(ImageFilter.GaussianBlur(radius=5))
     
     bg_image = ImageTk.PhotoImage(blurred_image)
@@ -111,7 +112,7 @@ def init_frames_and_labels(root):
 
 def init_gui():
     root = tk.Tk()
-    root.geometry("800x600")
+    root.geometry(f"{W}x{H}")
     root.title("Генератор ключей")
     root.resizable(False, False)
     init_frames_and_labels(root)
